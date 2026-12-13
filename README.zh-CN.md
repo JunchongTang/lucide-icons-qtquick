@@ -25,7 +25,13 @@
 
 ## 集成
 
-把仓库放进你的工程后,通过 `add_subdirectory(...)` 引入:
+优先复用父工程的 `IconFont` 和 `IconFontplugin` 目标。否则 CMake 通过 `FetchContent` 获取固定提交的 [iconfont-qtquick](https://github.com/JunchongTang/iconfont-qtquick)，首次获取需要 Git 和网络。与 Tabler 共用依赖时，父工程可以在引入任一图标库前调用 `FetchContent_Declare(IconFont ...)` 统一指定版本。
+
+本地联调或离线构建时，配置 CMake 使用已有的基础库源码。
+
+```sh
+qt-cmake -S . -B build -DFETCHCONTENT_SOURCE_DIR_ICONFONT=/absolute/path/to/iconfont-qtquick
+```
 
 ```cmake
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Qml)
@@ -33,7 +39,7 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Qml)
 qt_standard_project_setup()
 
 set(LUCIDE_QTQUICK_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-add_subdirectory(third_party/lucide-qtquick)
+add_subdirectory(third_party/lucide-icons-qtquick)
 
 qt_add_executable(MyApp
     main.cpp

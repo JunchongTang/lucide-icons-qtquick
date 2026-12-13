@@ -27,7 +27,13 @@ labels, class names and codepoints. Build it standalone with
 
 ## Integration
 
-Drop the repository into your project and pull it in with `add_subdirectory(...)`:
+The build reuses existing `IconFont` and `IconFontplugin` targets. Otherwise CMake fetches a pinned [iconfont-qtquick](https://github.com/JunchongTang/iconfont-qtquick) revision with FetchContent. The first download requires Git and network access. To share one revision with Tabler, declare `FetchContent_Declare(IconFont ...)` in the parent project before adding either pack.
+
+For local or offline builds, configure with an existing checkout.
+
+```sh
+qt-cmake -S . -B build -DFETCHCONTENT_SOURCE_DIR_ICONFONT=/absolute/path/to/iconfont-qtquick
+```
 
 ```cmake
 find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Qml)
@@ -35,7 +41,7 @@ find_package(Qt6 6.5 REQUIRED COMPONENTS Quick Qml)
 qt_standard_project_setup()
 
 set(LUCIDE_QTQUICK_BUILD_EXAMPLES OFF CACHE BOOL "" FORCE)
-add_subdirectory(third_party/lucide-qtquick)
+add_subdirectory(third_party/lucide-icons-qtquick)
 
 qt_add_executable(MyApp
     main.cpp
