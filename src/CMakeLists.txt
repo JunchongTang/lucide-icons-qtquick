@@ -21,4 +21,4 @@ qt6_add_qml_module(LucideIcons
         ${lucide_resources}
 )
 
-target_link_libraries(LucideIcons PRIVATE Qt6::Quick)
+target_link_libraries(LucideIcons PRIVATE Qt6::Quick PUBLIC IconFont IconFontplugin)

@@ -82,6 +82,21 @@ Rectangle {
 - `Lucide.family`
 - `Lucide.iconsVersion` —— 打包的 Lucide 版本(如 `"1.8.0"`)
 
+`LucideIcon` 继承 `FontIcon`，支持 `mirror` 水平镜像和 `fallback` 缺字占位文本。名称查询会检查当前字体是否包含对应字符。原始码点表中缺少实际字形的名称不会出现在 `iconNames()` 中。
+
+## 图片 URL
+
+```qml
+Image {
+    width: 24
+    height: 24
+    sourceSize: Qt.size(width, height)
+    source: Lucide.source("arrow-right", width, "#2563eb", { mirror: true })
+}
+```
+
+第四个参数可省略，支持 `mirror`、`weight` 和同一字体中的备用字符 `fallback`。高 DPI 下将 `sourceSize` 绑定到显示尺寸，Qt 会处理屏幕倍率。缺字且无可用备用字符时返回空 URL。
+
 ## 图标集
 
 图标打包自 **Lucide 1.8.0**(1695 个图标;含别名共 1962 个字形)。来源信息记录在

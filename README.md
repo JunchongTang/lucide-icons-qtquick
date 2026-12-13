@@ -84,6 +84,21 @@ You can also use the `Lucide` singleton:
 - `Lucide.family`
 - `Lucide.iconsVersion` — the bundled Lucide release (e.g. `"1.8.0"`)
 
+`LucideIcon` inherits `FontIcon` and supports horizontal mirroring with `mirror` and placeholder text with `fallback`. Lookup checks the loaded font. Names without an actual glyph are omitted from `iconNames()`.
+
+## Image URLs
+
+```qml
+Image {
+    width: 24
+    height: 24
+    sourceSize: Qt.size(width, height)
+    source: Lucide.source("arrow-right", width, "#2563eb", { mirror: true })
+}
+```
+
+The optional fourth argument accepts `mirror`, `weight` and a fallback character in the same font. Bind `sourceSize` to the logical dimensions for high-DPI screens. Missing glyphs without a valid fallback return an empty URL.
+
 ## Icon set
 
 Icons are bundled from **Lucide 1.8.0** (1695 icons; 1962 glyphs including aliases).

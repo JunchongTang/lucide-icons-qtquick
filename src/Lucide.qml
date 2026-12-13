@@ -1,32 +1,28 @@
 pragma Singleton
 import QtQuick
+import IconFont
 import "assets/lucide_codepoints.js" as Codepoints
 
 Item {
-    id: root
-
     // Upstream Lucide release the bundled font was generated from.
     // Keep in sync with third_party/lucide-font/source.json.
     readonly property string iconsVersion: "1.8.0"
 
-    readonly property string family: (fontLoader.name && fontLoader.name.length > 0)
-                                   ? fontLoader.name
-                                   : "lucide"
+    readonly property string family: IconFont.load(Qt.resolvedUrl("assets/lucide.ttf"))
 
     function glyph(name) {
-        return Codepoints.glyph(name)
+        return IconFont.resolve(family, Codepoints.glyph(name))
     }
 
     function hasGlyph(name) {
-        return Codepoints.hasGlyph(name)
+        return glyph(name).length > 0
     }
 
     function iconNames() {
-        return Codepoints.names()
+        return Codepoints.names().filter(function(name) { return Lucide.hasGlyph(name) })
     }
 
-    FontLoader {
-        id: fontLoader
-        source: Qt.resolvedUrl("assets/lucide.ttf")
+    function source(name, size, color, options) {
+        return IconFont.source(family, Codepoints.glyph(name), size, color, options || {})
     }
 }
